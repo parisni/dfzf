@@ -61,6 +61,8 @@ local function newWindow(id, title, app, standard, pid)
 end
 
 hs = {
+  -- No installed kitty bundle: commands keep the plain `kitty` the tests expect.
+  application = { pathForBundleID = function() return nil end },
   timer = {
     secondsSinceEpoch = function() return clock end,
     doAfter = function(_, fn) fn() end,

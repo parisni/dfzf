@@ -33,14 +33,10 @@ obj.socketPath = nil
 -- Hammerspoon inherits launchd's minimal PATH: prepend where dfzf, kitty and
 -- their dependencies usually live.
 obj.path = "/opt/homebrew/bin:/usr/local/bin:" .. os.getenv("HOME") .. "/.local/bin"
--- Homebrew's `kitty` is a bash script re-executing the app binary: call the
--- binary itself when present, one process less on every popup.
-local KITTY_APP = "/Applications/kitty.app/Contents/MacOS/kitty"
-local kittyApp = io.open(KITTY_APP, "r")
-local kitty = kittyApp and KITTY_APP or "kitty"
-if kittyApp then
-  kittyApp:close()
-end
+-- Run the app binary, wherever LaunchServices finds it: launched through a PATH
+-- symlink, kitty has no bundle id, which breaks per-app rules (Karabiner).
+local kittyBundle = hs.application.pathForBundleID("net.kovidgoyal.kitty")
+local kitty = kittyBundle and kittyBundle .. "/Contents/MacOS/kitty" or "kitty"
 -- A string runs as a shell command; a table is a focus toggle (see
 -- Dfzf:focusToggle), which the native backend serves without any process.
 -- Popups get their own kitty instance: opening or closing one never brings
