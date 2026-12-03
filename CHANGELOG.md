@@ -2,6 +2,12 @@
 ## [Unreleased]
 
 
+<a name="v1.4.5"></a>
+## [v1.4.5] - 2026-12-03
+### Bug Fixes
+- **macos:** launch the kitty app binary wherever LaunchServices finds it
+
+
 <a name="v1.4.4"></a>
 ## [v1.4.4] - 2026-11-20
 ### Bug Fixes
@@ -814,7 +820,8 @@
 - rm useless _back mark
 
 
-[Unreleased]: https://github.com/parisni/dfzf/compare/v1.4.4...HEAD
+[Unreleased]: https://github.com/parisni/dfzf/compare/v1.4.5...HEAD
+[v1.4.5]: https://github.com/parisni/dfzf/compare/v1.4.4...v1.4.5
 [v1.4.4]: https://github.com/parisni/dfzf/compare/v1.4.3...v1.4.4
 [v1.4.3]: https://github.com/parisni/dfzf/compare/v1.4.2...v1.4.3
 [v1.4.2]: https://github.com/parisni/dfzf/compare/v1.4.1...v1.4.2
